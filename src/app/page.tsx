@@ -54,38 +54,25 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <Header />
 
-      {/* Hero Section */}
-      <main className="flex flex-1 flex-col items-center">
+      {/* Main Content Container */}
+      <main className="flex flex-1 flex-col items-center w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         {/* User greeting bar */}
         {user && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full max-w-md px-4 pt-4"
+            className="w-full max-w-2xl mt-6"
           >
-            <div
-              className="flex items-center justify-between rounded-2xl px-5 py-3"
-              style={{
-                background: "linear-gradient(135deg, #f0eaff, #e8f5e9)",
-                border: "2px solid #e0d8ff",
-              }}
-            >
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between rounded-2xl px-5 py-4 border-2 bg-indigo-50 border-indigo-100">
+              <div className="flex items-center gap-3">
                 <span className="text-2xl">👋</span>
-                <p
-                  className="font-bold text-sm"
-                  style={{ fontFamily: "var(--font-heading)" }}
-                >
-                  hi, {user.name}!
+                <p className="font-bold text-base md:text-lg text-indigo-900 font-heading">
+                  Hi, {user.name}!
                 </p>
               </div>
               <button
                 onClick={handleLogout}
-                className="text-xs font-bold px-3 py-1 rounded-full"
-                style={{
-                  background: "rgba(239, 68, 68, 0.1)",
-                  color: "#ef4444",
-                }}
+                className="text-sm font-bold px-4 py-2 rounded-xl bg-red-100 text-red-600 hover:bg-red-200 transition-colors"
               >
                 Logout
               </button>
@@ -93,153 +80,133 @@ export default function Home() {
           </motion.div>
         )}
 
-        {/* Not logged in → Login prompt */}
-        {!user && (
-          <section className="w-full max-w-sm px-4 mt-4 animate-fade-in">
-            <div className="card text-center">
-              <div className="text-4xl mb-2">🔐</div>
-              <h2
-                className="text-lg font-bold mb-1"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                Login to get started
-              </h2>
-              <p
-                className="text-sm mb-4"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Create an account to make quizzes and track your friends&apos; scores!
-              </p>
-              <Link href="/login" className="block">
-                <button className="btn-primary">
-                  Login / Sign Up 🚀
-                </button>
-              </Link>
-            </div>
-          </section>
-        )}
+        {/* Hero Section Container (Responsive Grid/Flex) */}
+        <div className="w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 pt-10 pb-8 md:pt-16 md:pb-12">
 
-        {/* Hero illustration */}
-        <section className="flex flex-col items-center px-4 pt-6 pb-4">
-          <div className="relative animate-float">
-            <Image
-              src="/images/hero.png"
-              alt="Friends whispering"
-              width={340}
-              height={280}
-              className="rounded-2xl"
-              priority
-            />
+          {/* Left Column: Text & CTA */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left flex-1">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight font-heading text-gray-900 mb-6">
+              find friends<br />
+              you shouldn&apos;t<br />
+              <span className="text-primary">&quot;trust&quot;</span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-md">
+              Create your quiz, share it with your friends, and see who <span className="font-semibold text-pink-500">really</span> knows you.
+            </p>
+
+            {/* CTAs */}
+            <div className="w-full max-w-sm md:max-w-md flex flex-col gap-4">
+              {!user ? (
+                <div className="card text-center animate-fade-in w-full shadow-sm">
+                  <div className="text-4xl mb-3">🔐</div>
+                  <h2 className="text-xl font-bold mb-2 font-heading">
+                    Login to get started
+                  </h2>
+                  <p className="text-sm mb-6 text-gray-500">
+                    Create an account to make quizzes and track your friends&apos; scores!
+                  </p>
+                  <Link href="/login" className="block w-full">
+                    <button className="btn-primary w-full shadow-sm hover:shadow-md">
+                      Login / Sign Up 🚀
+                    </button>
+                  </Link>
+                </div>
+              ) : (
+                <Link href="/create" className="block w-full animate-fade-in">
+                  <button className="btn-primary w-full shadow-sm hover:shadow-md py-4 text-xl" id="create-quiz-btn">
+                    ✨ Create Quiz ❤️
+                  </button>
+                </Link>
+              )}
+
+              {user && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="w-full"
+                >
+                  <button
+                    onClick={handleViewLeaderboard}
+                    disabled={leaderboardLoading}
+                    className="leaderboard-btn w-full py-4 text-xl"
+                    id="leaderboard-btn"
+                  >
+                    <span className="text-2xl">🏆</span>
+                    <span className="font-bold">
+                      {leaderboardLoading ? "Loading..." : "View Leaderboard"}
+                    </span>
+                  </button>
+                </motion.div>
+              )}
+            </div>
           </div>
 
-          {/* Tagline */}
-          <h1
-            className="mt-4 text-center text-3xl font-bold leading-tight"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            find friends
-            <br />
-            you shouldn&apos;t
-            <br />
-            <span className="marker-highlight text-4xl" style={{ color: "var(--color-text-dark)" }}>
-              &quot;trust&quot;
-            </span>
-          </h1>
-        </section>
+          {/* Right Column: Hero Image & Mascot */}
+          <div className="flex flex-col items-center justify-center flex-1 w-full max-w-sm md:max-w-md relative mt-8 md:mt-0">
+            <div className="relative animate-float w-full aspect-square max-w-[340px]">
+              <Image
+                src="/images/hero.png"
+                alt="Friends whispering"
+                fill
+                className="object-contain drop-shadow-xl"
+                priority
+              />
+            </div>
+
+            {/* Mascot - positioned decoratively on desktop */}
+            <div className="hidden md:block absolute -bottom-10 -right-10 animate-bounce-gentle">
+              <Image
+                src="/images/mascot.png"
+                alt="Mascot"
+                width={120}
+                height={120}
+                className="drop-shadow-lg"
+              />
+            </div>
+            <div className="md:hidden mt-8 animate-bounce-gentle">
+              <Image
+                src="/images/mascot.png"
+                alt="Mascot"
+                width={100}
+                height={100}
+                className="drop-shadow-md"
+              />
+            </div>
+          </div>
+        </div>
 
         {/* Language selector (decorative) */}
-        <div className="my-4">
-          <div
-            className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold text-white"
-            style={{ background: "var(--color-text-dark)" }}
-          >
+        <div className="my-6">
+          <div className="inline-flex items-center gap-2 rounded-full px-6 py-2 border border-gray-200 bg-white text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 transition-colors cursor-pointer">
             English (English)
-            <span
-              className="flex h-5 w-5 items-center justify-center rounded-full text-xs"
-              style={{ background: "var(--color-accent-pink)" }}
-            >
+            <span className="flex h-5 w-5 items-center justify-center rounded-full text-xs bg-gray-100 text-gray-500">
               ▾
             </span>
           </div>
         </div>
 
-        {/* CTA Card */}
-        <section className="w-full max-w-sm px-4 animate-fade-in">
-          <div className="card text-center">
-            <h2
-              className="text-xl font-bold mb-1"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              ✨{" "}
-              <span className="text-highlight-pink">create your quiz</span>{" "}
-              ❤️
-              <br />
-              &amp;
-              <br />
-              find{" "}
-              <span className="text-highlight-cyan">friends</span> you
-              shouldn&apos;t
-              <br />
-              trust 👀
-            </h2>
-
-            <Link href={user ? "/create" : "/login"} className="block mt-4">
-              <button className="btn-primary" id="create-quiz-btn">
-                create quiz
-              </button>
-            </Link>
-          </div>
-        </section>
-
-        {/* Leaderboard Button — only show when logged in */}
-        {user && (
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="w-full max-w-sm px-4 mt-4"
-          >
-            <button
-              onClick={handleViewLeaderboard}
-              disabled={leaderboardLoading}
-              className="leaderboard-btn w-full"
-              id="leaderboard-btn"
-            >
-              <span className="text-2xl">🏆</span>
-              <span className="font-bold text-lg">
-                {leaderboardLoading ? "Loading..." : "Leaderboard"}
-              </span>
-              <span className="text-2xl">🏆</span>
-            </button>
-          </motion.section>
-        )}
-
         {/* Leaderboard display */}
-        {showLeaderboard && (
+        {showLeaderboard && user && (
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full max-w-md px-4 mt-4"
+            className="w-full max-w-2xl px-4 mt-8 mb-12"
           >
             {leaderboardData.quiz ? (
               <Leaderboard
                 attempts={leaderboardData.attempts}
                 totalQuestions={leaderboardData.quiz.question_ids.length}
-                creatorName={user?.name || ""}
+                creatorName={user.name || ""}
               />
             ) : (
-              <div className="card text-center py-6">
-                <div className="text-4xl mb-2">📝</div>
-                <p
-                  className="font-bold"
-                  style={{ fontFamily: "var(--font-heading)" }}
-                >
+              <div className="card text-center py-8">
+                <div className="text-5xl mb-4">📝</div>
+                <p className="font-bold text-xl font-heading text-gray-900">
                   No quiz created yet!
                 </p>
-                <p
-                  className="text-sm mt-1"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
+                <p className="text-base mt-2 text-gray-500">
                   Create a quiz first, share the link, and check back to see scores.
                 </p>
               </div>
@@ -248,51 +215,27 @@ export default function Home() {
             {/* Close leaderboard */}
             <button
               onClick={() => setShowLeaderboard(false)}
-              className="w-full mt-3 py-2 text-sm font-bold text-center rounded-xl"
-              style={{ color: "var(--color-text-muted)" }}
+              className="w-full mt-4 py-3 text-sm font-bold text-center rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 transition-colors"
             >
-              Close ✕
+              Close Leaderboard ✕
             </button>
           </motion.section>
         )}
 
-        {/* Mascot */}
-        <div className="mt-6 animate-bounce-gentle">
-          <Image
-            src="/images/mascot.png"
-            alt="Mascot"
-            width={100}
-            height={100}
-            className="rounded-full"
-          />
+        {/* How to Play Section */}
+        <div className="w-full mt-8 md:mt-16 border-t border-gray-100 pt-8 md:pt-16">
+          <HowToPlay />
         </div>
-
-        {/* How to Play */}
-        <HowToPlay />
-
-        {/* Footer */}
-        <footer className="w-full py-8 px-4 text-center" style={{ background: "var(--color-primary)" }}>
-          <div className="flex flex-col items-center gap-3">
-            <Link
-              href="/contact"
-              className="text-white/90 font-bold hover:text-white transition"
-            >
-              📧 Contact Us
-            </Link>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="text-white/90 font-bold hover:text-white transition"
-            >
-              📸 Follow on Instagram
-            </a>
-            <p className="text-sm text-white/60 mt-2">
-              © 2026 TrustMeNot. All rights reserved.
-            </p>
-          </div>
-        </footer>
       </main>
+
+      {/* Footer */}
+      <footer className="w-full py-10 px-4 text-center border-t border-gray-200 bg-white mt-auto">
+
+        <p className="text-sm text-gray-400 mt-6">
+          contact me at " manohar-portfolio-gray.vercel.app ". <br />
+          Created By Manohar. S
+        </p>
+      </footer>
     </div>
   );
 }
